@@ -86,26 +86,41 @@
     </section>
 
 
-    <!-- Línea de tiempo: resume los momentos de ASDAR y enlaza con las secciones de abajo.
-         Para poner el año de un hito, cambia el texto de su <span class="linea-marca">. -->
-    <section class="linea-tiempo" aria-labelledby="linea-titulo" data-mascota="Esta es nuestra historia en cinco momentos. Toca «Ver fotos» para saltar a las galerías.">
+    <!-- Línea de tiempo: momentos de ASDAR. Para agregar uno, copia un <li> y cambia su año,
+         título y texto. Para poner el año de un hito, cambia el texto de su <span class="linea-marca">. -->
+    <section class="linea-tiempo" aria-labelledby="linea-titulo" data-mascota="Esta es nuestra historia: desde 2007 hasta la visión 2050. Usa las flechas o desliza para recorrerla.">
         <div class="linea-tiempo-contenido">
             <div class="linea-tiempo-encabezado" data-aparecer>
                 <p class="recorrido-etiqueta">Nuestro camino</p>
                 <h2 id="linea-titulo">Una historia que seguimos escribiendo</h2>
             </div>
 
-            <ol class="linea-tiempo-lista" data-aparecer>
+            <ol class="linea-tiempo-lista" data-aparecer data-linea-tiempo tabindex="0" aria-label="Momentos de la historia de ASDAR">
                 <li>
                     <span class="linea-marca">2007</span>
                     <h3>Nace ASDAR</h3>
                     <p>El 27 de julio la comunidad se organiza para cuidar y fortalecer su acueducto.</p>
                 </li>
                 <li>
-                    <span class="linea-marca">Educación</span>
-                    <h3>Conocer la fuente</h3>
-                    <p>Recorridos al nacimiento del agua, capacitaciones y un mapa ambiental hecho por la comunidad.</p>
-                    <a href="#recorrido-titulo" class="linea-enlace">Ver fotos <span aria-hidden="true">↓</span></a>
+                    <span class="linea-marca">2010</span>
+                    <h3>Entrega de la planta</h3>
+                    <p>El 6 de diciembre se entrega la planta de tratamiento, con el alcalde Guillermo Escobar, y se socializa en la escuela Darío Gutiérrez Rave y en la iglesia La Sagrada Familia, sector Mandalay.</p>
+                </li>
+                <li>
+                    <span class="linea-marca">2012</span>
+                    <h3>Programa de ahorro del agua</h3>
+                    <p>Por solicitud de Corantioquia, ASDAR presenta su PUEA: el Programa de Uso Eficiente y Ahorro del Agua.</p>
+                </li>
+                <li>
+                    <span class="linea-marca">2014</span>
+                    <h3>Campañas educativas</h3>
+                    <p>El programa se complementa con campañas para crear conciencia sobre el cuidado del agua, lideradas por doña Dora y Bernardo, con volantes y actividades.</p>
+                    <a href="#recorrido-titulo" class="linea-enlace">Ver educación ambiental <span aria-hidden="true">↓</span></a>
+                </li>
+                <li>
+                    <span class="linea-marca">2018</span>
+                    <h3>Control de pérdidas</h3>
+                    <p>Se actualiza el PUEA con manejo de pérdidas, comparativos y sectorización de la red con llaves de paso para aislar fugas y daños. Lo realizaron Darío Zapata, agrónomo, y el ingeniero hidráulico Arrubla.</p>
                 </li>
                 <li>
                     <span class="linea-marca">Emergencia</span>
@@ -116,7 +131,7 @@
                 <li>
                     <span class="linea-marca">Hoy</span>
                     <h3>Un servicio que se fortalece</h3>
-                    <p>Cuidamos la planta, mantenemos las redes y mantenemos informada a la comunidad.</p>
+                    <p>Seguimos cuidando la planta, manteniendo las redes y actualizando el PUEA, siempre con el aval de la entidad que nos regula.</p>
                 </li>
                 <li class="linea-futuro">
                     <span class="linea-marca">2050</span>
@@ -124,6 +139,13 @@
                     <p>Sostener y fortalecer el servicio, avanzar con la tecnología y cumplir los requerimientos legales.</p>
                 </li>
             </ol>
+
+            <!-- Flechas para recorrer la línea de tiempo en computador (en celular se ve vertical). -->
+            <div class="linea-tiempo-controles">
+                <button type="button" class="galeria-flecha" data-linea-anterior aria-label="Momentos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6L8.5 12L14.5 18"></path></svg></button>
+                <span class="linea-ayuda">Desliza o usa las flechas</span>
+                <button type="button" class="galeria-flecha" data-linea-siguiente aria-label="Momentos siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6L15.5 12L9.5 18"></path></svg></button>
+            </div>
         </div>
     </section>
 

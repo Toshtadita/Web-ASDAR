@@ -362,3 +362,47 @@ document.querySelectorAll("[data-galeria]").forEach((galeria) => {
         }
     });
 })();
+
+
+// =========================================
+// LÍNEA DE TIEMPO: FLECHAS PARA RECORRERLA
+// =========================================
+/*
+    En computador la línea de tiempo es una franja que se desliza de lado.
+    Las flechas la mueven de a una tarjeta y se apagan al llegar a los extremos.
+*/
+(function () {
+    const lista = document.querySelector("[data-linea-tiempo]");
+    const anterior = document.querySelector("[data-linea-anterior]");
+    const siguiente = document.querySelector("[data-linea-siguiente]");
+    if (!lista || !anterior || !siguiente) return;
+
+    function anchoDeTarjeta() {
+        const tarjeta = lista.querySelector("li");
+        const separacion = parseFloat(getComputedStyle(lista).columnGap) || 18;
+        return tarjeta ? tarjeta.getBoundingClientRect().width + separacion : 280;
+    }
+
+    function mover(direccion) {
+        lista.scrollBy({ left: direccion * anchoDeTarjeta(), behavior: "smooth" });
+    }
+
+    function revisarExtremos() {
+        const maximo = lista.scrollWidth - lista.clientWidth;
+        anterior.disabled = lista.scrollLeft <= 2;
+        siguiente.disabled = lista.scrollLeft >= maximo - 2;
+    }
+
+    anterior.addEventListener("click", () => mover(-1));
+    siguiente.addEventListener("click", () => mover(1));
+    lista.addEventListener("scroll", revisarExtremos, { passive: true });
+    window.addEventListener("resize", revisarExtremos);
+
+    // Con el foco en la línea, las flechas del teclado también la mueven.
+    lista.addEventListener("keydown", (evento) => {
+        if (evento.key === "ArrowLeft") { evento.preventDefault(); mover(-1); }
+        if (evento.key === "ArrowRight") { evento.preventDefault(); mover(1); }
+    });
+
+    revisarExtremos();
+})();
