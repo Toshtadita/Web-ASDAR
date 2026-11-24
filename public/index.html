@@ -9,15 +9,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="pagina-inicio">
-    <!-- Franja de aviso vigente. Para cambiarla, edita el texto y el valor de data-franja
-         (al cambiar ese valor, la franja vuelve a mostrarse a quienes la habían cerrado). -->
+    <!-- Franja de aviso vigente. Su texto lo pone js/contenido.js con el aviso destacado del panel
+         (o la "frase corta para la franja"). Este texto es el respaldo si la API no responde. -->
     <div class="franja-aviso" data-franja="fenomeno-nino-2026" role="region" aria-label="Aviso vigente">
         <div class="franja-contenido">
             <span class="franja-etiqueta"><span class="franja-punto" aria-hidden="true"></span>Aviso vigente</span>
-            <p>
+            <p data-franja-texto>
                 <strong>Fenómeno del Niño:</strong> cuidemos juntos el agua.
             </p>
             <a href="avisos.html" class="franja-enlace">Ver aviso <span aria-hidden="true">→</span></a>
@@ -28,7 +28,7 @@
     <!-- Navegación principal: se repite en todas las páginas para mantener una experiencia consistente. -->
     <nav class="navegacion">
         <a href="index.html" class="marca">
-            <img src="Img/logo-asdar.png" alt="Logo de ASDAR" class="marca-logo">
+            <img src="img/logo-asdar.png" alt="Logo de ASDAR" class="marca-logo">
         </a>
         <div class="menu" id="menu-principal">
             <a href="index.html" class="menu-activo" aria-current="page">Inicio</a>
@@ -47,7 +47,7 @@
     <header class="hero" data-mascota="¡Hola! Soy Gotita, la mascota de ASDAR. Toca el fondo y mira cómo hago ondas. Baja conmigo y te muestro la página.">
         <canvas id="fondo-interactivo"></canvas>
         <div class="hero-contenido">
-            <img src="Img/logo-asdar.png" alt="Logo de ASDAR" class="hero-logo">
+            <img src="img/logo-asdar.png" alt="Logo de ASDAR" class="hero-logo">
             <p class="hero-etiqueta">Asociación de Suscriptores de Acueducto La Rápida</p>
             <h1>Agua para nuestra comunidad,<span>compromiso con el futuro</span></h1>
             <p class="hero-descripcion">
@@ -197,7 +197,7 @@
                 <li class="recorrido-etapa">
                     <span class="recorrido-etapa-punto" aria-hidden="true"></span>
                     <article class="recorrido-etapa-tarjeta">
-                        <img src="Img/recorrido-agua/sam_0696-web.jpg" width="900" height="675" loading="lazy" alt="Corriente de agua en el bosque de la microcuenca de La Rápida">
+                        <img src="img/recorrido-agua/sam_0696-web.jpg" width="900" height="675" loading="lazy" alt="Corriente de agua en el bosque de la microcuenca de La Rápida">
                         <div class="recorrido-etapa-texto">
                             <p class="recorrido-etapa-numero">01 · Captación</p>
                             <h3>La bocatoma</h3>
@@ -234,7 +234,7 @@
                 <li class="recorrido-etapa">
                     <span class="recorrido-etapa-punto" aria-hidden="true"></span>
                     <article class="recorrido-etapa-tarjeta">
-                        <img src="Img/planta-asdar-principal.jpg" width="1400" height="1050" loading="lazy" alt="Planta de tratamiento de ASDAR">
+                        <img src="img/planta-asdar-principal.jpg" width="1400" height="1050" loading="lazy" alt="Planta de tratamiento de ASDAR">
                         <div class="recorrido-etapa-texto">
                             <p class="recorrido-etapa-numero">04 · Planta de tratamiento</p>
                             <h3>El agua se limpia</h3>
@@ -291,17 +291,20 @@
         </div>
     </section>
 
-    <!-- Aviso destacado: resume en el Inicio el aviso oficial publicado en Avisos. -->
-    <section class="inicio-aviso" aria-labelledby="aviso-titulo" data-mascota="Con el Fenómeno del Niño llueve menos. Cerrar bien la llave y arreglar las fugas hace una gran diferencia.">
+    <!-- Aviso destacado: muestra el aviso marcado como "Destacar en el Inicio" en el panel
+         (lo carga js/contenido.js). Los consejos de ahorro de abajo son fijos. -->
+    <section class="inicio-aviso" aria-labelledby="aviso-titulo" data-destacado data-mascota="Aquí sale el aviso más importante del momento. Y recuerda: cerrar bien la llave y arreglar las fugas hace una gran diferencia.">
         <div class="inicio-aviso-contenido">
-            <figure class="inicio-aviso-imagen" data-aparecer>
-                <img src="Img/aviso-fenomeno-del-nino-web.jpg" width="900" height="900" loading="lazy"
+            <figure class="inicio-aviso-imagen" data-aparecer data-destacado-figura>
+                <img src="img/aviso-fenomeno-del-nino-web.jpg" width="900" height="900" loading="lazy" data-destacado-imagen
                      alt="Pieza de ASDAR: El Fenómeno del Niño llegó, debemos unirnos en torno al ahorro de agua">
             </figure>
 
             <div class="inicio-aviso-texto" data-aparecer style="--retraso: 120ms">
-                <p class="inicio-aviso-estado"><span class="franja-punto" aria-hidden="true"></span>Aviso oficial vigente</p>
-                <h2 id="aviso-titulo">El Fenómeno del Niño llegó: cuidemos juntos el agua</h2>
+                <p class="inicio-aviso-estado" data-destacado-estado><span class="franja-punto" aria-hidden="true"></span>Aviso oficial vigente</p>
+                <h2 id="aviso-titulo" data-destacado-titulo>El Fenómeno del Niño llegó: cuidemos juntos el agua</h2>
+                <p class="inicio-aviso-resumen" data-destacado-texto hidden></p>
+                <a href="avisos.html" class="inicio-aviso-leer" data-destacado-enlace hidden>Leer el aviso completo <span aria-hidden="true">→</span></a>
                 <p class="inicio-aviso-intro">
                     Pequeñas acciones diarias generan grandes cambios para tu bolsillo
                     y para el planeta. Así puedes ayudar desde casa:
@@ -332,7 +335,7 @@
                     <span class="inicio-pago-icono" aria-hidden="true">
                         <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 2V8"></path><path d="M17 2V8"></path><path d="M3 10H21"></path></svg>
                     </span>
-                    <p><strong>Recuerda:</strong> la factura llega en los primeros 10 días del mes y el pago se realiza los <strong>sábados y domingos de 9:00 a. m. a 4:00 p. m.</strong> Estar al día nos permite seguir mejorando el acueducto.</p>
+                    <p><strong>Recuerda:</strong> la factura llega en <span data-ajuste="facturacion">los primeros 10 días del mes</span> y el pago se realiza los <strong><span data-ajuste="pago_dias">sábados y domingos</span> de <span data-ajuste="pago_horas">9:00 a. m. a 4:00 p. m.</span></strong> Estar al día nos permite seguir mejorando el acueducto.</p>
                 </div>
 
                 <a href="avisos.html" class="boton-claro">Ver todos los avisos</a>
@@ -356,13 +359,13 @@
                 </p>
             </div>
             <div class="inicio-reporte-acciones">
-                <a href="https://wa.me/573117963193" target="_blank" rel="noopener noreferrer" class="boton-whatsapp-inicio">
-                    <img src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="" width="22" height="22">
+                <a href="https://wa.me/573117963193" target="_blank" rel="noopener noreferrer" class="boton-whatsapp-inicio" data-ajuste-enlace="whatsapp">
+                    <svg class="icono-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C7.03 3.5 3 7.13 3 11.6c0 2.35 1.12 4.47 2.9 5.95L5.2 21l4.05-2.03c.88.21 1.8.32 2.75.32 4.97 0 9-3.63 9-8.1S16.97 3.5 12 3.5Z"></path><path d="M8.5 11.6h.01M12 11.6h.01M15.5 11.6h.01"></path></svg>
                     Escribir por WhatsApp
                 </a>
-                <a href="tel:+573117963193" class="boton-telefono">
+                <a href="tel:+573117963193" class="boton-telefono" data-ajuste-enlace="telefono">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5C3 13.6 10.4 21 19.5 21A1.5 1.5 0 0 0 21 19.5V17L16.8 16L15.5 19C11.1 17.4 6.6 12.9 5 8.5L8 7.2L7 3Z"></path></svg>
-                    Llamar al 311 796 3193
+                    Llamar al <span data-ajuste="telefono">311 796 3193</span>
                 </a>
             </div>
         </div>
@@ -372,7 +375,7 @@
     <footer class="pie-pagina">
         <div class="pie-contenido">
             <a href="index.html" class="pie-marca">
-                <img src="Img/logo-asdar.png" alt="ASDAR" class="pie-logo">
+                <img src="img/logo-asdar.png" alt="ASDAR" class="pie-logo">
                 <span class="pie-marca-texto"><strong>ASDAR</strong><small>Acueducto La Rápida</small></span>
             </a>
             <div class="pie-enlaces">
@@ -386,9 +389,10 @@
     </footer>
 
     <!-- menu.js es compartido por todas las páginas; script.js anima la portada; mascota.js controla a Gotita. -->
-    <script src="menu.js"></script>
-    <script src="script.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/script.js"></script>
     <!-- Gotita, la mascota: dice el texto de data-mascota de cada sección. -->
-    <script src="mascota.js"></script>
+    <script src="js/contenido.js"></script>
+    <script src="js/mascota.js"></script>
 </body>
 </html>

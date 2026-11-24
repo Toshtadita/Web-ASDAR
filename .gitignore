@@ -1,0 +1,10 @@
+# Dependencias y datos locales de Wrangler
+node_modules/
+.wrangler/
+.dev.vars
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

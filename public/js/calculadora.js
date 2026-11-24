@@ -150,6 +150,8 @@ const LITROS_TANQUE_LLENO = 1500;
             .join("");
     }
 
+    // El formulario no se envía a ningún lado: solo calcula en el navegador.
+    formulario.addEventListener("submit", (evento) => evento.preventDefault());
     formulario.addEventListener("input", actualizar);
     actualizar();
 })();

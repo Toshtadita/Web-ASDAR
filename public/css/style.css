@@ -2177,7 +2177,7 @@ body {
             rgba(5, 32, 67, 0.68),
             rgba(0, 83, 123, 0.42)
         ),
-        url("Img/planta-asdar-principal.png");
+        url("../img/planta-asdar-principal.jpg");
     background-position: center 36%;
     background-size: cover;
     background-repeat: no-repeat;
@@ -5745,4 +5745,83 @@ html.visor-abierto {
 /* Contacto: tarjeta del horario (no es un enlace) */
 .contacto-item-horario {
     cursor: default;
+}
+
+
+/* =========================================================================
+   CONTENIDO DINÁMICO (avisos, documentos y contacto desde el panel)
+========================================================================= */
+
+/* Aviso principal sin imagen: el texto ocupa todo el ancho. */
+.aviso-principal.aviso-sin-imagen {
+    grid-template-columns: 1fr;
+}
+
+.aviso-secundario-imagen {
+    display: inline-block;
+    margin-top: 8px;
+    color: #0070c0;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Resumen del aviso destacado en el Inicio */
+.inicio-aviso-resumen {
+    margin-bottom: 10px;
+    color: #e3effa;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.inicio-aviso-leer {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #8fd8ff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.inicio-aviso-leer:hover {
+    text-decoration: underline;
+}
+
+/* Ícono de chat (reemplaza la imagen externa que se usaba antes). */
+.icono-chat {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.boton-whatsapp-icono .icono-chat {
+    width: 24px;
+    height: 24px;
+}
+
+/* ---------- Página 404 ---------- */
+.pagina-404 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 100vh;
+    padding: 40px 20px;
+    text-align: center;
+    background: linear-gradient(180deg, #f5fbfe, #eef8fc);
+}
+
+.pagina-404 h1 {
+    max-width: 640px;
+    color: #0b2d63;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.1;
+}
+
+.pagina-404 p:not(.seccion-etiqueta) {
+    color: #52606d;
+    font-size: 1.1rem;
 }

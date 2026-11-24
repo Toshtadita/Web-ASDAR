@@ -1,0 +1,16 @@
+{
+  "name": "web-asdar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de ASDAR (Asociación de Suscriptores de Acueducto La Rápida) con panel de administración en Cloudflare Pages.",
+  "type": "module",
+  "scripts": {
+    "db:local": "wrangler d1 execute asdar --local --file migrations/0001_inicial.sql",
+    "db:remota": "wrangler d1 execute asdar --remote --file migrations/0001_inicial.sql",
+    "dev": "wrangler pages dev --binding MODO_DESARROLLO=si",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

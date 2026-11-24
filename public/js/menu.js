@@ -87,7 +87,9 @@
                 botonCerrar.addEventListener("click", function () {
                     franja.remove();
                     try {
-                        localStorage.setItem(clave, "cerrada");
+                        // Se lee la clave en el momento de cerrar: contenido.js puede
+                        // haberla cambiado al cargar el aviso destacado del panel.
+                        localStorage.setItem("asdar-franja-" + franja.dataset.franja, "cerrada");
                     } catch (error) {
                         // Sin almacenamiento: la franja volverá a aparecer en la próxima visita.
                     }

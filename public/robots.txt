@@ -1,0 +1,6 @@
+# El panel de administración y la API privada no deben aparecer en buscadores.
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: https://www.acueducto-asdar.com/sitemap.xml

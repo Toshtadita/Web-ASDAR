@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>ASDAR | Panel de administración</title>
+    <link rel="icon" href="/img/logo-asdar.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <!--
+        Panel de administración de ASDAR.
+        Esta página está protegida por Cloudflare Access: solo llega aquí quien
+        inició sesión con un correo autorizado. Toda la lógica está en /js/admin.js.
+    -->
+    <header class="barra">
+        <a href="/" class="barra-marca">
+            <img src="/img/logo-asdar.png" alt="" width="40" height="40">
+            <span><strong>ASDAR</strong><small>Panel de administración</small></span>
+        </a>
+        <div class="barra-acciones">
+            <span class="barra-usuario" data-usuario hidden></span>
+            <a href="/" class="boton boton-suave" target="_blank" rel="noopener">Ver página</a>
+            <a href="/cdn-cgi/access/logout" class="boton boton-suave">Cerrar sesión</a>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <div class="aviso-error" data-error-general hidden></div>
+
+        <nav class="pestanas" role="tablist" aria-label="Secciones del panel">
+            <button type="button" role="tab" id="tab-avisos" aria-controls="panel-avisos" aria-selected="true" data-pestana="avisos">Avisos</button>
+            <button type="button" role="tab" id="tab-documentos" aria-controls="panel-documentos" aria-selected="false" data-pestana="documentos">Documentos</button>
+            <button type="button" role="tab" id="tab-ajustes" aria-controls="panel-ajustes" aria-selected="false" data-pestana="ajustes">Horario y contacto</button>
+            <button type="button" role="tab" id="tab-registro" aria-controls="panel-registro" aria-selected="false" data-pestana="registro">Historial</button>
+        </nav>
+
+        <!-- ================= AVISOS ================= -->
+        <section class="panel" id="panel-avisos" role="tabpanel" aria-labelledby="tab-avisos">
+            <div class="panel-encabezado">
+                <div>
+                    <h1>Avisos a la comunidad</h1>
+                    <p>Lo que publiques aquí aparece en la página de Avisos. El aviso destacado sale también en el Inicio y en la franja de arriba.</p>
+                </div>
+                <button type="button" class="boton boton-principal" data-nuevo-aviso>+ Nuevo aviso</button>
+            </div>
+            <div class="lista" data-lista-avisos aria-live="polite">
+                <p class="cargando">Cargando avisos…</p>
+            </div>
+        </section>
+
+        <!-- ================= DOCUMENTOS ================= -->
+        <section class="panel" id="panel-documentos" role="tabpanel" aria-labelledby="tab-documentos" hidden>
+            <div class="panel-encabezado">
+                <div>
+                    <h1>Documentos</h1>
+                    <p>Estatutos, reglamentos, informes y actas en PDF (máximo 15 MB). Aparecen en la página de Documentos.</p>
+                </div>
+                <button type="button" class="boton boton-principal" data-nuevo-documento>+ Subir documento</button>
+            </div>
+            <div class="lista" data-lista-documentos aria-live="polite">
+                <p class="cargando">Cargando documentos…</p>
+            </div>
+        </section>
+
+        <!-- ================= AJUSTES ================= -->
+        <section class="panel" id="panel-ajustes" role="tabpanel" aria-labelledby="tab-ajustes" hidden>
+            <div class="panel-encabezado">
+                <div>
+                    <h1>Horario y contacto</h1>
+                    <p>Estos datos se actualizan en el Inicio, en Avisos y en Contacto.</p>
+                </div>
+            </div>
+            <form class="tarjeta formulario-ajustes" data-formulario-ajustes novalidate>
+                <div class="rejilla-campos" data-campos-ajustes></div>
+                <div class="vista-previa">
+                    <span>Así se leerá en la página:</span>
+                    <p data-vista-ajustes></p>
+                </div>
+                <div class="formulario-pie">
+                    <button type="submit" class="boton boton-principal">Guardar cambios</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ================= HISTORIAL ================= -->
+        <section class="panel" id="panel-registro" role="tabpanel" aria-labelledby="tab-registro" hidden>
+            <div class="panel-encabezado">
+                <div>
+                    <h1>Historial de cambios</h1>
+                    <p>Los últimos 30 cambios hechos desde este panel y quién los hizo.</p>
+                </div>
+            </div>
+            <div class="tarjeta tabla-contenedor">
+                <table class="tabla">
+                    <thead><tr><th>Fecha</th><th>Persona</th><th>Acción</th><th>Detalle</th></tr></thead>
+                    <tbody data-tabla-registro><tr><td colspan="4">Cargando…</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FORMULARIO DE AVISO ================= -->
+    <dialog class="ventana" data-ventana-aviso aria-labelledby="titulo-ventana-aviso">
+        <form class="formulario" data-formulario-aviso novalidate>
+            <header class="ventana-encabezado">
+                <h2 id="titulo-ventana-aviso" data-titulo-ventana-aviso>Nuevo aviso</h2>
+                <button type="button" class="ventana-cerrar" data-cerrar-ventana aria-label="Cerrar">&times;</button>
+            </header>
+
+            <div class="ventana-cuerpo">
+                <label class="campo">
+                    <span>Título <b>*</b></span>
+                    <input type="text" name="titulo" maxlength="120" required placeholder="Ej.: Suspensión del servicio el sábado">
+                    <small data-contador="titulo">0 / 120</small>
+                </label>
+
+                <label class="campo">
+                    <span>Categoría</span>
+                    <select name="categoria" data-categorias-aviso></select>
+                </label>
+
+                <label class="campo">
+                    <span>Texto del aviso <b>*</b></span>
+                    <textarea name="texto" rows="7" maxlength="2000" required placeholder="Escribe el aviso. Deja una línea en blanco para separar párrafos."></textarea>
+                    <small data-contador="texto">0 / 2000</small>
+                </label>
+
+                <div class="campo">
+                    <span>Imagen (opcional)</span>
+                    <div class="selector-imagen">
+                        <img alt="" data-vista-imagen hidden>
+                        <div>
+                            <input type="file" name="imagen" accept="image/jpeg,image/png,image/webp" data-entrada-imagen>
+                            <small>JPG, PNG o WEBP, máximo 5 MB.</small>
+                            <label class="casilla" data-quitar-imagen-caja hidden>
+                                <input type="checkbox" name="quitar_imagen" value="1"> Quitar la imagen actual
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="campo">
+                    <span>Descripción de la imagen</span>
+                    <input type="text" name="imagen_alt" maxlength="160" placeholder="Qué muestra la imagen (para personas con lectores de pantalla)">
+                </label>
+
+                <div class="interruptores">
+                    <label class="interruptor">
+                        <input type="checkbox" name="publicado" value="1" checked>
+                        <span class="interruptor-control" aria-hidden="true"></span>
+                        <span><strong>Publicado</strong><small>Si lo apagas, el aviso queda guardado pero oculto.</small></span>
+                    </label>
+                    <label class="interruptor">
+                        <input type="checkbox" name="destacado" value="1" data-casilla-destacado>
+                        <span class="interruptor-control" aria-hidden="true"></span>
+                        <span><strong>Destacar en el Inicio</strong><small>Solo un aviso puede estar destacado; el anterior deja de estarlo.</small></span>
+                    </label>
+                </div>
+
+                <label class="campo" data-campo-franja hidden>
+                    <span>Frase corta para la franja de arriba</span>
+                    <input type="text" name="franja" maxlength="90" placeholder="Ej.: Corte de agua: sábado de 8 a. m. a 12 m.">
+                    <small>Si la dejas vacía, la franja muestra el título del aviso.</small>
+                </label>
+
+                <p class="error-formulario" data-error-aviso role="alert" hidden></p>
+            </div>
+
+            <footer class="ventana-pie">
+                <button type="button" class="boton boton-suave" data-cerrar-ventana>Cancelar</button>
+                <button type="submit" class="boton boton-principal" data-guardar-aviso>Guardar aviso</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <!-- ================= FORMULARIO DE DOCUMENTO ================= -->
+    <dialog class="ventana" data-ventana-documento aria-labelledby="titulo-ventana-documento">
+        <form class="formulario" data-formulario-documento novalidate>
+            <header class="ventana-encabezado">
+                <h2 id="titulo-ventana-documento" data-titulo-ventana-documento>Subir documento</h2>
+                <button type="button" class="ventana-cerrar" data-cerrar-ventana aria-label="Cerrar">&times;</button>
+            </header>
+
+            <div class="ventana-cuerpo">
+                <label class="campo">
+                    <span>Título <b>*</b></span>
+                    <input type="text" name="titulo" maxlength="120" required placeholder="Ej.: Acta de asamblea general 2026">
+                </label>
+
+                <label class="campo">
+                    <span>Categoría</span>
+                    <select name="categoria" data-categorias-documento></select>
+                </label>
+
+                <label class="campo">
+                    <span>Descripción</span>
+                    <textarea name="descripcion" rows="3" maxlength="400" placeholder="De qué trata el documento"></textarea>
+                </label>
+
+                <label class="campo">
+                    <span data-etiqueta-archivo>Archivo PDF <b>*</b></span>
+                    <input type="file" name="archivo" accept="application/pdf">
+                    <small data-ayuda-archivo>Máximo 15 MB.</small>
+                </label>
+
+                <div class="interruptores">
+                    <label class="interruptor">
+                        <input type="checkbox" name="publicado" value="1" checked>
+                        <span class="interruptor-control" aria-hidden="true"></span>
+                        <span><strong>Publicado</strong><small>Si lo apagas, el documento queda guardado pero oculto.</small></span>
+                    </label>
+                </div>
+
+                <p class="error-formulario" data-error-documento role="alert" hidden></p>
+            </div>
+
+            <footer class="ventana-pie">
+                <button type="button" class="boton boton-suave" data-cerrar-ventana>Cancelar</button>
+                <button type="submit" class="boton boton-principal" data-guardar-documento>Guardar documento</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <!-- ================= CONFIRMACIÓN ================= -->
+    <dialog class="ventana ventana-pequena" data-ventana-confirmar aria-labelledby="titulo-confirmar">
+        <form method="dialog" class="formulario">
+            <div class="ventana-cuerpo">
+                <h2 id="titulo-confirmar" data-texto-confirmar>¿Seguro?</h2>
+                <p>Esta acción no se puede deshacer.</p>
+            </div>
+            <footer class="ventana-pie">
+                <button value="no" class="boton boton-suave">Cancelar</button>
+                <button value="si" class="boton boton-peligro">Sí, eliminar</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <!-- Mensajes cortos de confirmación ("Aviso guardado") -->
+    <div class="notificaciones" data-notificaciones role="status" aria-live="polite"></div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>

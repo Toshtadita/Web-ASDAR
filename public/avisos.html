@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ASDAR | Avisos</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ASDAR | Avisos</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
 <body>
     <!-- Navegación principal. menu-activo indica que el usuario está en Avisos. -->
-    <nav class="navegacion navegacion-interna"><a href="index.html" class="marca"><img src="Img/logo-asdar.png" alt="Logo de ASDAR" class="marca-logo"></a><div class="menu" id="menu-principal"><a href="index.html">Inicio</a><a href="nosotros.html">Nosotros</a><a href="avisos.html" class="menu-activo" aria-current="page">Avisos</a><a href="documentos.html">Documentos</a></div><a href="contacto.html" class="boton-contacto">Contáctanos</a><button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button></nav>
+    <nav class="navegacion navegacion-interna"><a href="index.html" class="marca"><img src="img/logo-asdar.png" alt="Logo de ASDAR" class="marca-logo"></a><div class="menu" id="menu-principal"><a href="index.html">Inicio</a><a href="nosotros.html">Nosotros</a><a href="avisos.html" class="menu-activo" aria-current="page">Avisos</a><a href="documentos.html">Documentos</a></div><a href="contacto.html" class="boton-contacto">Contáctanos</a><button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button></nav>
     <!-- Contenedor de avisos oficiales, mantenimientos y actividades comunitarias. -->
-    <section id="avisos" class="avisos" data-mascota="Aquí se publican los avisos oficiales: mantenimientos, reuniones y recordatorios. ¡El pago es los sábados y domingos de 9:00 a. m. a 4:00 p. m.!">
+    <section id="avisos" class="avisos" data-mascota="Aquí se publican los avisos oficiales: mantenimientos, reuniones y recordatorios. ¡Y recuerda pagar a tiempo el servicio!">
 
     <div class="avisos-contenido">
 
@@ -36,12 +36,13 @@
 
         <div class="avisos-grid">
 
-            <!-- Aviso principal -->
-            <article class="aviso-principal">
+            <!-- Aviso principal: js/contenido.js lo reemplaza por el aviso más reciente del panel.
+                 Este contenido es el respaldo si la API no responde. -->
+            <article class="aviso-principal" data-aviso-principal>
 
                 <figure class="aviso-principal-imagen">
                     <img
-                        src="Img/aviso-fenomeno-del-nino.png"
+                        src="img/aviso-fenomeno-del-nino-web.jpg"
                         alt="Aviso de ASDAR sobre el Fenómeno del Niño y el ahorro de agua"
                     >
                 </figure>
@@ -70,8 +71,8 @@
                     </p>
 
                     <p class="aviso-texto">
-                        También les recordamos que la factura se entrega en los primeros 10 días del mes y que el pago
-                        se realiza los <strong>sábados y domingos de 9:00 a. m. a 4:00 p. m.</strong> Estar al día
+                        También les recordamos que la factura se entrega en <span data-ajuste="facturacion">los primeros 10 días del mes</span> y que el pago
+                        se realiza los <strong><span data-ajuste="pago_dias">sábados y domingos</span> de <span data-ajuste="pago_horas">9:00 a. m. a 4:00 p. m.</span></strong> Estar al día
                         nos permite seguir trabajando en el mantenimiento, operación y
                         mejoramiento del acueducto.
                     </p>
@@ -84,8 +85,8 @@
             </article>
 
 
-            <!-- Columna de avisos secundarios -->
-            <div class="avisos-secundarios">
+            <!-- Columna de avisos secundarios: se reemplaza por los demás avisos del panel, si los hay. -->
+            <div class="avisos-secundarios" data-avisos-secundarios>
 
                 <!-- Reuniones -->
                 <article class="aviso-secundario">
@@ -183,7 +184,7 @@
             </div>
 
             <div class="calculadora-grid" data-calculadora>
-                <form class="calculadora-controles" onsubmit="return false">
+                <form class="calculadora-controles" data-sin-envio>
                     <div class="calc-campo">
                         <label for="calc-personas">Personas en el hogar</label>
                         <output for="calc-personas" data-salida="personas">4</output>
@@ -242,11 +243,12 @@
         </div>
     </section>
     <!-- Pie de página compartido con los enlaces principales. -->
-    <footer class="pie-pagina"><div class="pie-contenido"><a href="index.html" class="pie-marca"><img src="Img/logo-asdar.png" alt="ASDAR" class="pie-logo"><span class="pie-marca-texto"><strong>ASDAR</strong><small>Acueducto La Rápida</small></span></a><div class="pie-enlaces"><a href="index.html">Inicio</a><a href="nosotros.html">Nosotros</a><a href="documentos.html">Documentos</a><a href="contacto.html">Contacto</a></div><p class="pie-legal">© 2026 ASDAR.<br>Todos los derechos reservados.</p></div></footer>
+    <footer class="pie-pagina"><div class="pie-contenido"><a href="index.html" class="pie-marca"><img src="img/logo-asdar.png" alt="ASDAR" class="pie-logo"><span class="pie-marca-texto"><strong>ASDAR</strong><small>Acueducto La Rápida</small></span></a><div class="pie-enlaces"><a href="index.html">Inicio</a><a href="nosotros.html">Nosotros</a><a href="documentos.html">Documentos</a><a href="contacto.html">Contacto</a></div><p class="pie-legal">© 2026 ASDAR.<br>Todos los derechos reservados.</p></div></footer>
     <!-- Menú móvil y funciones compartidas. -->
-    <script src="menu.js"></script>
-    <script src="calculadora.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/calculadora.js"></script>
     <!-- Gotita, la mascota: dice el texto de data-mascota de cada sección. -->
-    <script src="mascota.js"></script>
+    <script src="js/contenido.js"></script>
+    <script src="js/mascota.js"></script>
 </body>
 </html>

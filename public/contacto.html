@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ASDAR | Contacto</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ASDAR | Contacto</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
 <body>
     <!-- Navegación principal. La clase menu-activo muestra en qué página estamos. -->
-    <nav class="navegacion navegacion-interna"><a href="index.html" class="marca"><img src="Img/logo-asdar.png" alt="Logo de ASDAR" class="marca-logo"></a><div class="menu" id="menu-principal"><a href="index.html">Inicio</a><a href="nosotros.html">Nosotros</a><a href="avisos.html">Avisos</a><a href="documentos.html">Documentos</a></div><a href="contacto.html" class="boton-contacto boton-contacto-activo" aria-current="page">Contáctanos</a><button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button></nav>
+    <nav class="navegacion navegacion-interna"><a href="index.html" class="marca"><img src="img/logo-asdar.png" alt="Logo de ASDAR" class="marca-logo"></a><div class="menu" id="menu-principal"><a href="index.html">Inicio</a><a href="nosotros.html">Nosotros</a><a href="avisos.html">Avisos</a><a href="documentos.html">Documentos</a></div><a href="contacto.html" class="boton-contacto boton-contacto-activo" aria-current="page">Contáctanos</a><button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button></nav>
     <!-- Área principal de contacto: datos directos a la izquierda e identidad institucional a la derecha. -->
-    <main class="contacto pagina-contacto" data-mascota="¿Necesitas algo? Llámanos o escríbenos por WhatsApp. Atendemos y recibimos pagos los sábados y domingos de 9 a 4. Si es una fuga o un daño, envía una foto y la ubicación.">
+    <main class="contacto pagina-contacto" data-mascota="¿Necesitas algo? Llámanos o escríbenos por WhatsApp. Abajo está el horario de atención y pagos. Si es una fuga o un daño, envía una foto y la ubicación.">
         <div class="contacto-contenido">
             <div class="contacto-informacion">
                 <p class="contacto-etiqueta">Estamos para servirte</p>
@@ -19,7 +19,7 @@
 
                 <!-- Los enlaces tel: y Google Maps abren la aplicación adecuada en cada dispositivo. -->
                 <div class="contacto-lista">
-                    <a href="tel:+573117963193" class="contacto-item">
+                    <a href="tel:+573117963193" class="contacto-item" data-ajuste-enlace="telefono">
                         <div class="contacto-icono">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5C3 13.6 10.4 21 19.5 21A1.5 1.5 0 0 0 21 19.5V17L16.8 16L15.5 19C11.1 17.4 6.6 12.9 5 8.5L8 7.2L7 3Z"></path>
@@ -27,11 +27,11 @@
                         </div>
                         <div>
                             <span>Teléfono</span>
-                            <strong>311 796 3193</strong>
+                            <strong data-ajuste="telefono">311 796 3193</strong>
                         </div>
                     </a>
 
-                    <a href="https://www.google.com/maps/search/?api=1&query=Cra+50+146s+390+Caldas+Antioquia" target="_blank" class="contacto-item">
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Cra+50+146s+390+Caldas+Antioquia" target="_blank" rel="noopener noreferrer" class="contacto-item" data-ajuste-enlace="mapa">
                         <div class="contacto-icono contacto-icono-verde">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M12 21C12 21 19 15 19 9A7 7 0 0 0 5 9C5 15 12 21 12 21Z"></path>
@@ -40,8 +40,8 @@
                         </div>
                         <div>
                             <span>Dirección</span>
-                            <strong>Cra. 50 #146 Sur-390</strong>
-                            <small>Caldas, Antioquia</small>
+                            <strong data-ajuste="direccion">Cra. 50 #146 Sur-390</strong>
+                            <small data-ajuste="municipio">Caldas, Antioquia</small>
                         </div>
                     </a>
 
@@ -55,17 +55,16 @@
                         </div>
                         <div>
                             <span>Atención y pagos</span>
-                            <strong>Sábados y domingos</strong>
-                            <small>9:00 a. m. a 4:00 p. m.</small>
+                            <strong data-ajuste="pago_dias" data-mayuscula>Sábados y domingos</strong>
+                            <small data-ajuste="pago_horas">9:00 a. m. a 4:00 p. m.</small>
                         </div>
                     </div>
                 </div>
 
                 <!-- wa.me abre una conversación directa; rel protege la página al abrir una pestaña nueva. -->
-                <a href="https://wa.me/573117963193" target="_blank" rel="noopener noreferrer" class="boton-whatsapp" aria-label="Escríbenos por WhatsApp al 311 796 3193">
+                <a href="https://wa.me/573117963193" target="_blank" rel="noopener noreferrer" class="boton-whatsapp" data-ajuste-enlace="whatsapp">
                     <span class="boton-whatsapp-icono" aria-hidden="true">
-                        <!-- Se reutiliza el recurso oficial de WhatsApp, igual que en la página de Miel. -->
-                        <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="">
+                        <svg class="icono-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C7.03 3.5 3 7.13 3 11.6c0 2.35 1.12 4.47 2.9 5.95L5.2 21l4.05-2.03c.88.21 1.8.32 2.75.32 4.97 0 9-3.63 9-8.1S16.97 3.5 12 3.5Z"></path><path d="M8.5 11.6h.01M12 11.6h.01M15.5 11.6h.01"></path></svg>
                     </span>
                     <span>Escríbenos por WhatsApp</span>
                 </a>
@@ -73,7 +72,7 @@
 
             <!-- aside contiene información complementaria al bloque principal de contacto. -->
             <aside class="contacto-panel">
-                <img src="Img/logo-asdar.png" alt="Logo de ASDAR" class="contacto-logo">
+                <img src="img/logo-asdar.png" alt="Logo de ASDAR" class="contacto-logo">
 
                 <h3>Asociación de Suscriptores de Acueducto La Rápida</h3>
 
@@ -92,11 +91,12 @@
         </div>
     </main>
     <!-- Pie de página compartido con el resto del sitio. -->
-    <footer class="pie-pagina"><div class="pie-contenido"><a href="index.html" class="pie-marca"><img src="Img/logo-asdar.png" alt="ASDAR" class="pie-logo"><span class="pie-marca-texto"><strong>ASDAR</strong><small>Acueducto La Rápida</small></span></a><div class="pie-enlaces"><a href="index.html">Inicio</a><a href="nosotros.html">Nosotros</a><a href="avisos.html">Avisos</a><a href="documentos.html">Documentos</a></div><p class="pie-legal">© 2026 ASDAR.<br>Todos los derechos reservados.</p></div></footer>
+    <footer class="pie-pagina"><div class="pie-contenido"><a href="index.html" class="pie-marca"><img src="img/logo-asdar.png" alt="ASDAR" class="pie-logo"><span class="pie-marca-texto"><strong>ASDAR</strong><small>Acueducto La Rápida</small></span></a><div class="pie-enlaces"><a href="index.html">Inicio</a><a href="nosotros.html">Nosotros</a><a href="avisos.html">Avisos</a><a href="documentos.html">Documentos</a></div><p class="pie-legal">© 2026 ASDAR.<br>Todos los derechos reservados.</p></div></footer>
     <!-- Menú móvil y funciones compartidas. -->
-    <script src="menu.js"></script>
+    <script src="js/menu.js"></script>
     <!-- Gotita, la mascota: dice el texto de data-mascota de cada sección. -->
-    <script src="mascota.js"></script>
+    <script src="js/contenido.js"></script>
+    <script src="js/mascota.js"></script>
 </body>
 </html>
 

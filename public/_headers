@@ -1,0 +1,31 @@
+# =========================================================================
+# Encabezados de seguridad (Cloudflare Pages los aplica a todo el sitio)
+# =========================================================================
+# Content-Security-Policy: el navegador solo ejecuta scripts de este sitio
+#   (y el de estadísticas de Cloudflare, por si se activa), solo carga fuentes
+#   de Google Fonts y no deja que otras páginas metan este sitio en un iframe.
+# Strict-Transport-Security: obliga a usar siempre HTTPS (el candado).
+# X-Frame-Options / frame-ancestors: evita que un sitio falso "enmarque" el nuestro.
+# X-Content-Type-Options: el navegador no adivina tipos de archivo.
+# Referrer-Policy: no se envía la dirección completa a otros sitios.
+# Permissions-Policy: la página no puede usar cámara, micrófono ni ubicación.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# El panel nunca se guarda en caché ni aparece en buscadores.
+/admin/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+# Las imágenes y documentos casi no cambian: se guardan en caché una semana.
+/img/*
+  Cache-Control: public, max-age=604800
+/documentos/*
+  Cache-Control: public, max-age=604800
