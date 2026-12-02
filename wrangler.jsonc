@@ -48,7 +48,7 @@
     // Los correos permitidos (ADMIN_CORREOS) se guardan como secreto en Cloudflare.
     "vars": {
         "ACCESS_TEAM_DOMAIN": "https://acueducto-asdar.cloudflareaccess.com",
-        "ACCESS_AUD": "PEGA-AQUI-LA-ETIQUETA-AUD"
+        "ACCESS_AUD": "c16160e04bf1e2983ea198efba23a06dbbda9678ddae17ad9e1a6c76b8402c74"
     },
 
     // Registros de errores visibles en el panel de Cloudflare (Observabilidad).
