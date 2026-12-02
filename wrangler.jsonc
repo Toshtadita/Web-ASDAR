@@ -1,0 +1,56 @@
+// =========================================================================
+// Configuración del Worker "asdar" (Cloudflare Workers con archivos estáticos).
+// Cloudflare la usa en cada despliegue desde GitHub: es la fuente de verdad
+// para la carpeta publicada, la base de datos, el almacenamiento y las variables.
+// Guía paso a paso: docs/CONFIGURACION.md
+// =========================================================================
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    // Debe ser EXACTAMENTE el nombre del Worker en Cloudflare.
+    "name": "asdar",
+    "compatibility_date": "2026-10-19",
+
+    // La API está escrita como Pages Functions (carpeta functions/).
+    // Antes de desplegar se compila a un solo Worker en dist/worker/.
+    "build": {
+        "command": "npx wrangler pages functions build --outdir dist/worker"
+    },
+    "main": "dist/worker/index.js",
+
+    // Sitio público (HTML, CSS, JS, imágenes). Solo /api/* pasa por el Worker;
+    // lo demás se entrega directo como archivo estático.
+    "assets": {
+        "directory": "public",
+        "binding": "ASSETS",
+        "not_found_handling": "404-page",
+        "run_worker_first": ["/api/*"]
+    },
+
+    // Sin direcciones *.workers.dev: el sitio solo existe en acueducto-asdar.com.
+    "workers_dev": false,
+    "preview_urls": false,
+
+    // Base de datos de avisos, documentos y ajustes
+    "d1_databases": [
+        {
+            "binding": "DB",
+            "database_name": "asdar",
+            "database_id": "PEGA-AQUI-EL-ID-DE-TU-BASE-D1"
+        }
+    ],
+
+    // Fotos de los avisos y documentos PDF
+    "r2_buckets": [
+        { "binding": "ARCHIVOS", "bucket_name": "asdar-archivos" }
+    ],
+
+    // Datos públicos del inicio de sesión (no son secretos).
+    // Los correos permitidos (ADMIN_CORREOS) se guardan como secreto en Cloudflare.
+    "vars": {
+        "ACCESS_TEAM_DOMAIN": "https://PEGA-AQUI-TU-EQUIPO.cloudflareaccess.com",
+        "ACCESS_AUD": "PEGA-AQUI-LA-ETIQUETA-AUD"
+    },
+
+    // Registros de errores visibles en el panel de Cloudflare (Observabilidad).
+    "observability": { "enabled": true }
+}
