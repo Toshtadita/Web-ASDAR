@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASDAR | Inicio</title>
-    <meta name="description" content="ASDAR, Asociación de Suscriptores de Acueducto La Rápida: servicio de acueducto comunitario, avisos, documentos y contacto.">
+    <title>ASDAR | Inicio</title><meta name="description" content="ASDAR, Asociación de Suscriptores de Acueducto La Rápida: servicio de acueducto comunitario, avisos, documentos y contacto."><link rel="canonical" href="https://www.acueducto-asdar.com/"><link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><meta name="theme-color" content="#0b2d63"><meta property="og:type" content="website"><meta property="og:site_name" content="ASDAR"><meta property="og:locale" content="es_CO"><meta property="og:title" content="ASDAR | Acueducto La Rápida"><meta property="og:description" content="ASDAR, Asociación de Suscriptores de Acueducto La Rápida: servicio de acueducto comunitario, avisos, documentos y contacto."><meta property="og:url" content="https://www.acueducto-asdar.com/"><meta property="og:image" content="https://www.acueducto-asdar.com/img/planta-asdar-principal.jpg"><meta property="og:image:width" content="1400"><meta property="og:image:height" content="1050"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ASDAR - Asociación de Suscriptores de Acueducto La Rápida","alternateName":"ASDAR","url":"https://www.acueducto-asdar.com/","logo":"https://www.acueducto-asdar.com/img/logo-asdar.png","telephone":"+57 311 796 3193","foundingDate":"2007-07-27","address":{"@type":"PostalAddress","streetAddress":"Cra. 50 #146 Sur-390","addressLocality":"Caldas","addressRegion":"Antioquia","addressCountry":"CO"}}</script>
     <!-- Tipografía del sitio (Google Fonts). Si no carga, se usa Arial como respaldo. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,23 +19,23 @@
             <p data-franja-texto>
                 <strong>Fenómeno del Niño:</strong> cuidemos juntos el agua.
             </p>
-            <a href="avisos.html" class="franja-enlace">Ver aviso <span aria-hidden="true">→</span></a>
+            <a href="avisos" class="franja-enlace">Ver aviso <span aria-hidden="true">→</span></a>
         </div>
         <button type="button" class="franja-cerrar" data-cerrar-franja aria-label="Cerrar aviso">&times;</button>
     </div>
 
     <!-- Navegación principal: se repite en todas las páginas para mantener una experiencia consistente. -->
     <nav class="navegacion">
-        <a href="index.html" class="marca">
+        <a href="/" class="marca">
             <img src="img/logo-asdar.png" alt="Logo de ASDAR" class="marca-logo">
         </a>
         <div class="menu" id="menu-principal">
-            <a href="index.html" class="menu-activo" aria-current="page">Inicio</a>
-            <a href="nosotros.html">Nosotros</a>
-            <a href="avisos.html">Avisos</a>
-            <a href="documentos.html">Documentos</a>
+            <a href="/" class="menu-activo" aria-current="page">Inicio</a>
+            <a href="nosotros">Nosotros</a>
+            <a href="avisos">Avisos</a>
+            <a href="documentos">Documentos</a>
         </div>
-        <a href="contacto.html" class="boton-contacto">Contáctanos</a>
+        <a href="contacto" class="boton-contacto">Contáctanos</a>
         <!-- Botón del menú en celulares y tabletas (se controla desde menu.js). -->
         <button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
             <span></span><span></span><span></span>
@@ -55,7 +54,7 @@
                 participación comunitaria y protección del medioambiente.
             </p>
             <div class="hero-acciones">
-                <a href="nosotros.html" class="boton-principal">Conoce ASDAR</a>
+                <a href="nosotros" class="boton-principal">Conoce ASDAR</a>
                 <a href="#reportar" class="boton-secundario">Reportar un daño</a>
             </div>
         </div>
@@ -104,7 +103,7 @@
                     Conoce cómo ASDAR administra, mantiene y mejora
                     la prestación del servicio en La Rápida.
                 </p>
-                <a href="nosotros.html" class="servicio-enlace">
+                <a href="nosotros" class="servicio-enlace">
                     Conocer el servicio
                     <span aria-hidden="true">→</span>
                 </a>
@@ -127,7 +126,7 @@
                     Descubre cuánta agua usa tu hogar al día
                     y cómo podrían ahorrar entre todos.
                 </p>
-                <a href="avisos.html#calculadora" class="servicio-enlace">
+                <a href="avisos#calculadora" class="servicio-enlace">
                     Usar la calculadora
                     <span aria-hidden="true">→</span>
                 </a>
@@ -147,7 +146,7 @@
                     Consulta estatutos, reglamentos, informes y otros
                     documentos importantes de la asociación.
                 </p>
-                <a href="documentos.html" class="servicio-enlace">
+                <a href="documentos" class="servicio-enlace">
                     Consultar documentos
                     <span aria-hidden="true">→</span>
                 </a>
@@ -167,11 +166,32 @@
                     Revisa información sobre mantenimientos, reuniones,
                     suspensiones programadas y actividades comunitarias.
                 </p>
-                <a href="avisos.html" class="servicio-enlace">
+                <a href="avisos" class="servicio-enlace">
                     Consultar avisos
                     <span aria-hidden="true">→</span>
                 </a>
             </article>
+        </div>
+    </section>
+
+    <!-- Factura en la app. Cuando la app esté publicada, cambia "Muy pronto" y agrega aquí
+         los enlaces a Play Store / App Store. -->
+    <section class="inicio-reporte" id="factura" aria-labelledby="factura-titulo" data-mascota="¡Muy pronto vas a poder descargar tu factura desde el celular con la app de ASDAR!">
+        <div class="inicio-reporte-contenido" data-aparecer>
+            <div>
+                <p class="seccion-etiqueta">App de ASDAR · Muy pronto</p>
+                <h2 id="factura-titulo">Tu factura, en tu celular</h2>
+                <p>
+                    Estamos construyendo la app de ASDAR. Con ella podrás consultar y descargar
+                    tus facturas, revisar tus pagos y recibir los avisos al instante.
+                    Mientras tanto, puedes consultar tu factura por WhatsApp.
+                </p>
+            </div>
+            <div class="inicio-reporte-acciones">
+                <a href="https://wa.me/573117963193?text=Hola%2C%20quiero%20consultar%20mi%20factura" target="_blank" rel="noopener noreferrer" class="boton-principal">
+                    Consultar mi factura
+                </a>
+            </div>
         </div>
     </section>
 
@@ -279,7 +299,7 @@
                             <p class="recorrido-etapa-numero">07 · Tu casa</p>
                             <h3>Llega a tu llave</h3>
                             <p>Aquí termina el viaje… y empieza tu parte: usar el agua con responsabilidad la cuida para todos.</p>
-                            <a href="avisos.html#calculadora" class="enlace-flecha">¿Cuánta agua gastas? Calcúlalo <span aria-hidden="true">→</span></a>
+                            <a href="avisos#calculadora" class="enlace-flecha">¿Cuánta agua gastas? Calcúlalo <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
                 </li>
@@ -304,7 +324,7 @@
                 <p class="inicio-aviso-estado" data-destacado-estado><span class="franja-punto" aria-hidden="true"></span>Aviso oficial vigente</p>
                 <h2 id="aviso-titulo" data-destacado-titulo>El Fenómeno del Niño llegó: cuidemos juntos el agua</h2>
                 <p class="inicio-aviso-resumen" data-destacado-texto hidden></p>
-                <a href="avisos.html" class="inicio-aviso-leer" data-destacado-enlace hidden>Leer el aviso completo <span aria-hidden="true">→</span></a>
+                <a href="avisos" class="inicio-aviso-leer" data-destacado-enlace hidden>Leer el aviso completo <span aria-hidden="true">→</span></a>
                 <p class="inicio-aviso-intro">
                     Pequeñas acciones diarias generan grandes cambios para tu bolsillo
                     y para el planeta. Así puedes ayudar desde casa:
@@ -338,7 +358,7 @@
                     <p><strong>Recuerda:</strong> la factura llega en <span data-ajuste="facturacion">los primeros 10 días del mes</span> y el pago se realiza los <strong><span data-ajuste="pago_dias">sábados y domingos</span> de <span data-ajuste="pago_horas">9:00 a. m. a 4:00 p. m.</span></strong> Estar al día nos permite seguir mejorando el acueducto.</p>
                 </div>
 
-                <a href="avisos.html" class="boton-claro">Ver todos los avisos</a>
+                <a href="avisos" class="boton-claro">Ver todos los avisos</a>
             </div>
         </div>
 
@@ -374,15 +394,15 @@
     <!-- Pie de página con la identidad de ASDAR y enlaces secundarios. -->
     <footer class="pie-pagina">
         <div class="pie-contenido">
-            <a href="index.html" class="pie-marca">
+            <a href="/" class="pie-marca">
                 <img src="img/logo-asdar.png" alt="ASDAR" class="pie-logo">
                 <span class="pie-marca-texto"><strong>ASDAR</strong><small>Acueducto La Rápida</small></span>
             </a>
             <div class="pie-enlaces">
-                <a href="nosotros.html">Nosotros</a>
-                <a href="avisos.html">Avisos</a>
-                <a href="documentos.html">Documentos</a>
-                <a href="contacto.html">Contacto</a>
+                <a href="nosotros">Nosotros</a>
+                <a href="avisos">Avisos</a>
+                <a href="documentos">Documentos</a>
+                <a href="contacto">Contacto</a>
             </div>
             <p class="pie-legal">© 2026 ASDAR.<br>Todos los derechos reservados.</p>
         </div>
