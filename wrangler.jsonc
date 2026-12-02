@@ -35,7 +35,7 @@
         {
             "binding": "DB",
             "database_name": "asdar",
-            "database_id": "PEGA-AQUI-EL-ID-DE-TU-BASE-D1"
+            "database_id": "8798bdd8-3c4b-445e-bd0b-c4632d00cd75"
         }
     ],
 
@@ -47,7 +47,7 @@
     // Datos públicos del inicio de sesión (no son secretos).
     // Los correos permitidos (ADMIN_CORREOS) se guardan como secreto en Cloudflare.
     "vars": {
-        "ACCESS_TEAM_DOMAIN": "https://PEGA-AQUI-TU-EQUIPO.cloudflareaccess.com",
+        "ACCESS_TEAM_DOMAIN": "https://acueducto-asdar.cloudflareaccess.com",
         "ACCESS_AUD": "PEGA-AQUI-LA-ETIQUETA-AUD"
     },
 

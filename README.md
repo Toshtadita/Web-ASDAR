@@ -37,8 +37,8 @@ Sitio web de la **Asociación de Suscriptores de Acueducto La Rápida (ASDAR)**,
 | Parte | Herramienta |
 |---|---|
 | Interfaz | HTML, CSS y JavaScript sin frameworks |
-| Publicación | Cloudflare Pages (despliegue automático desde GitHub) |
-| API | Cloudflare Pages Functions (JavaScript en el borde) |
+| Publicación | Cloudflare Workers con archivos estáticos (despliegue automático desde GitHub) |
+| API | Funciones en `functions/` compiladas a un Worker (JavaScript en el borde) |
 | Base de datos | Cloudflare D1 (SQLite) |
 | Archivos | Cloudflare R2 (fotos y PDF) |
 | Inicio de sesión | Cloudflare Access (Zero Trust) con código por correo |
@@ -72,14 +72,14 @@ web-asdar/
 │   ├── js/                 Scripts (menú, animaciones, mascota, calculadora, contenido, panel)
 │   ├── img/, documentos/   Imágenes y PDF fijos
 │   └── _headers, robots.txt, sitemap.xml
-├── functions/api/          API (Pages Functions)
+├── functions/api/          API (se compila a un Worker)
 │   ├── avisos.js, documentos.js, ajustes.js, archivos/   → públicas (solo lectura)
 │   └── admin/              → privadas, protegidas por _middleware.js
 ├── lib/                    Código compartido de la API (acceso, validación, datos)
 ├── migrations/             Esquema y datos iniciales de la base de datos
 ├── tests/                  Pruebas automáticas
 ├── docs/                   Guía de configuración y capturas
-└── wrangler.toml           Configuración de Cloudflare
+└── wrangler.jsonc          Configuración del Worker en Cloudflare
 ```
 
 ---
@@ -99,7 +99,7 @@ En modo local el panel (`http://localhost:8788/admin/`) funciona sin iniciar ses
 
 ## Publicar
 
-Cada commit en la rama `main` se publica solo en Cloudflare Pages. La configuración inicial de la base de datos, el almacenamiento y el inicio de sesión está en **[docs/CONFIGURACION.md](docs/CONFIGURACION.md)**.
+Cada commit en la rama `main` se publica solo en Cloudflare (Worker `asdar`). La configuración inicial de la base de datos, el almacenamiento y el inicio de sesión está en **[docs/CONFIGURACION.md](docs/CONFIGURACION.md)**.
 
 ---
 
